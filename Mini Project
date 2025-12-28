@@ -1,0 +1,69 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int bal = sc.nextInt();
+        sc.nextLine();
+
+        String at = sc.nextLine();     
+        String tt = sc.nextLine();  
+        int transAmount = sc.nextInt();
+
+        
+        if (n < 999999 && n > 10000000) {
+            System.out.println("Invalid Account Number");
+            return;
+        }
+
+        if (at.equalsIgnoreCase("savings")) {
+
+            if (bal <= 1000 || transAmount % 100 != 0) {
+                System.out.println("Insufficient Amnt");
+                return;
+            }
+
+            if (tt.equalsIgnoreCase("withdraw")) {
+                bal = bal - transAmount - 10;
+            } 
+            else if (tt.equalsIgnoreCase("deposit")) {
+                bal = bal + transAmount + (transAmount * 15 / 100);
+            }
+
+            if (bal > 1000) {
+                System.out.println("current balance: " +bal);
+            } else {
+                System.out.println("Insufficient fund");
+            }
+        }
+
+        else if (at.equalsIgnoreCase("current")) {
+
+            if (bal <= 5000 || transAmount % 100 != 0) {
+                System.out.println("Insufficient fund");
+                return;
+            }
+
+            if (tt.equalsIgnoreCase("withdraw")) {
+                bal = bal - transAmount - 25;
+            } 
+            else if (tt.equalsIgnoreCase("deposit")) {
+                bal = bal + transAmount + (transAmount * 15 / 100);
+            }
+
+            if (bal > 5000) {
+                System.out.println("current balance: " +bal);
+            } else {
+                System.out.println("Insufficient fund");
+            }
+        } 
+        else {
+            System.out.println("Invalid Account Type");
+        }
+
+        
+    }
+}
